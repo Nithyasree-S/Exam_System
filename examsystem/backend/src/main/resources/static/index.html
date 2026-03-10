@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Exam Management</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#e6f4ff;   /* light blue background */
+}
+
+.container{
+width:600px;
+margin:auto;
+background:#ffffff;
+padding:20px;
+margin-top:50px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+border-top:5px solid #66b3ff; /* blue top border */
+}
+
+h2{
+color:#007acc;  /* blue heading */
+text-align:center;
+}
+
+input{
+width:95%;
+padding:8px;
+border:1px solid #99ccff;
+border-radius:5px;
+}
+
+button{
+background:#4da6ff;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#3399ff;
+}
+
+.completed{
+background:#d9f2ff;  /* light blue for completed exams */
+padding:8px;
+margin-top:5px;
+border-radius:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Add / Edit Exam</h2>
+
+<label>Subject (required)</label><br>
+<input id="subject" placeholder="Subject"><br><br>
+
+<label>Exam Date (YYYY-MM-DD, required)</label><br>
+<input id="date" placeholder="Exam Date"><br><br>
+
+<label>Duration (minutes)</label><br>
+<input id="duration" type="number" placeholder="Duration"><br><br>
+
+<label>Maximum Marks (required)</label><br>
+<input id="marks" type="number" placeholder="Max Marks"><br><br>
+
+<label>Passing Marks</label><br>
+<input id="passing" type="number" placeholder="Passing Marks"><br><br>
+
+<label>Status</label><br>
+<select id="status">
+    <option value="Scheduled">Scheduled</option>
+    <option value="Completed">Completed</option>
+    <option value="Cancelled">Cancelled</option>
+</select><br><br>
+
+<button onclick="saveExam()" id="saveButton">Add Exam</button>
+<button onclick="resetForm()" id="resetButton" style="display:none;">Cancel</button>
+
+<hr>
+
+<h2>Search / Filter</h2>
+
+<input id="searchSubject" placeholder="Search by subject">
+<select id="filterStatus">
+    <option value="">-- all statuses --</option>
+    <option value="Scheduled">Scheduled</option>
+    <option value="Completed">Completed</option>
+    <option value="Cancelled">Cancelled</option>
+</select>
+<button onclick="loadExams()">Apply</button>
+
+<h2>Exam List</h2>
+
+<div id="examList"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

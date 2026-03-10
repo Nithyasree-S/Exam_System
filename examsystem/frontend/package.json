@@ -1,0 +1,12 @@
+{
+  "name": "examsystem-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for Exam Management System",
+  "scripts": {
+    "start": "npx http-server -p 3000 -o",
+    "dev": "npx http-server -p 3000 -o"
+  },
+  "keywords": ["exam", "management", "frontend"],
+  "author": "",
+  "license": "ISC"
+}
